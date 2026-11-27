@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+broker.db
+broker.db-shm
+broker.db-wal
+.env
+submission.bundle
