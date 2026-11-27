@@ -1,4 +1,4 @@
-﻿# Northwind Labs Shared GPU Job Broker
+# Northwind Labs Shared GPU Job Broker
 
 A locally runnable simulation of a shared GPU service. It accepts jobs over HTTP, schedules them on simulated GPU nodes, persists all state in SQLite, and replays the supplied workload trace against the preserved baseline, improved scheduler, and FIFO. It never contacts a cloud provider or requires a real GPU.
 
@@ -133,7 +133,15 @@ Each policy receives a fresh in-memory database, same trace fingerprint, seed, p
 
 The current report is generated from replay results; benchmark values are not maintained by hand. Run the command above after code, trace, seed, or provider-setting changes. It records the trace SHA-256, provider configuration, invalid-record treatment, policy metrics, and per-team results. Historical pre-change results remain available in `output/baseline/`; see [the generated benchmark report](docs/BENCHMARK.md).
 
-In the current run, improved Round Robin has lower mean wait and lower total spend than FIFO; see the generated per-team report for tail differences. It reaches the 10-node limit and incurs higher idle cost than the archived baseline. Its p95 and p99 waits remain well above 10 minutes. The strict â€œmore than N minutesâ€ idle-reaper boundary adds one simulated second before termination; under the ten-node cap this shifts node-release and seeded provider events, so current replay values can differ from the preserved pre-boundary baseline. Both current and archived values remain available for comparison.
+Current results from the generated report are summarized below; the per-team breakdown and invalid rows are in [BENCHMARK.md](docs/BENCHMARK.md).
+
+| Policy | Mean wait (min) | p50 | p95 | p99 | Total cost | Idle cost | GPU-hours | Utilization | Max nodes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Baseline round robin | 1311.296 | 1043.017 | 3354.217 | 5213.017 | $3021.12 | $147.59 | 2103.700 | 76.123% | 6 |
+| Improved round robin | 66.548 | 8.000 | 256.700 | 279.133 | $2937.77 | $220.03 | 2103.700 | 77.975% | 10 |
+| FIFO | 74.205 | 8.000 | 287.633 | 305.217 | $3020.41 | $223.88 | 2103.700 | 75.751% | 10 |
+
+Improved round robin has lower mean wait and lower total spend than FIFO, while its p95 and p99 remain much higher than its median. It reaches the 10-node limit and incurs higher idle cost than the archived baseline. The strict "more than N minutes" idle-reaper boundary adds one simulated second before termination; under the ten-node cap this can shift node-release timing and seeded provider events, so current replay values differ from the preserved pre-boundary baseline. Historical baseline artifacts remain unchanged for comparison.
 
 ## Tests and CI
 

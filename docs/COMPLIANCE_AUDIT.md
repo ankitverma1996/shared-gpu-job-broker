@@ -1,4 +1,7 @@
-# Independent compliance audit
+# Historical compliance audit (superseded)
+
+> **Historical record only.** This audit captures an earlier implementation and report schema. Its readiness verdict, requirement statuses, gaps, and benchmark figures are not current. It is superseded by the [final submission review](FINAL_SUBMISSION_REVIEW.md), which records the later fixes and final verification. Retained only to preserve the audit trail.
+
 
 **Original audit assessment (pre-fairness changes):** not ready for submission yet. The findings below record the state at the time of the audit and are retained as an audit trail.
 

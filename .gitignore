@@ -1,12 +1,22 @@
+# Python environments and generated caches
 .venv/
 venv/
+env/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
 *.egg-info/
-broker.db
-broker.db-shm
-broker.db-wal
+
+# Local state and secrets
+*.db
+*.db-*
 .env
+.env.*
+!.env.example
+
+# Reproducible local release artifact
 submission.bundle

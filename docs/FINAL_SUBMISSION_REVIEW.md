@@ -1,4 +1,4 @@
-﻿# Final submission review
+# Final submission review
 
 ## Verdict
 
@@ -22,7 +22,7 @@ This review read `reference/Take_Home_Exercise.docx` directly. The source says s
 | HTTP API | Submit/get/cancel/list queue/nodes/costs. | All routes in `app/api/routes.py`; fresh-environment smoke checked health, submit, idempotency, get/list/queue/nodes, cancel, advance and cost. | Pass |
 | Pipeline/delivery | Package, ship and operate; repository contents and tests runnable within ten minutes. | Dockerfile, Compose health/volume, push/PR workflow, clean venv install/test/API smoke and restart test. | Pass locally; remote workflow not run |
 
-The source's â€œwithin 10 minutesâ€ ML-engineer preference and Finance/security/Platform statements are stakeholder opinions. High priority orders queued work but does not preempt running jobs. Cross-team node isolation is retained deliberately, although the source does not require it. Interruptible capacity remains optional.
+The source's "within 10 minutes" ML-engineer preference and Finance/security/Platform statements are stakeholder opinions. High priority orders queued work but does not preempt running jobs. Cross-team node isolation is retained deliberately, although the source does not require it. Interruptible capacity remains optional.
 
 ## Verification commands and actual outputs
 
