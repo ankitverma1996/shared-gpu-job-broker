@@ -74,7 +74,7 @@ No unnecessary app module or credential was found. API sessions close in depende
 
 ## Git and submission status
 
-The project initially had no independent Git directory and was nested under `C:\Users\ankit`, an unrelated repository with unrelated staged files. That parent repository was not modified or committed. A standalone `main` repository was initialized in this project with an honest current-state snapshot and a separate release-review commit; no historical commits or dates were fabricated. No remote is configured and nothing was pushed. A local `submission.bundle` was generated and verified as an offline submission artifact.
+The project initially had no independent Git directory and was nested under `C:\Users\ankit`, an unrelated repository with unrelated staged files. That parent repository was not modified or committed. A standalone `main` repository was initialized in this project. Commit `f1e3cdf` records the honest current-state snapshot; the following review commit records the final verification. No historical commits or dates were fabricated. No remote is configured and nothing was pushed. A local `submission.bundle` was generated and verified as an offline submission artifact.
 
 To verify or recreate the bundle:
 
